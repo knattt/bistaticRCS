@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bistaatilise RCS modelleerimise päevik</title>
+<title>Mihkel Niidi seiklused bistaatilise radarristlõike taga</title>
 <script>
   window.MathJax = { tex: { inlineMath: [["$", "$"], ["\\(", "\\)"]] } };
 </script>
@@ -55,7 +55,7 @@
 <main>
 
 <header>
-  <h1>Bistaatilise RCS modelleerimise päevik</h1>
+  <h1>Mihkel Niidi seiklused bistaatilise radarristlõike taga</h1>
   <p class="author">Autor: Tanel Saimre + Claude = <span class="heart" aria-label="süda">&#10084;</span></p>
   <hr>
   <p class="subtitle">4.–5. dets 2026: Ideaalselt juhtiva kera monostaatiline RCS</p>
@@ -64,7 +64,7 @@
 <section>
   <h2>1. Comsoli õpikumudel: ideaalselt juhtiva kera RCS (3D veerandmudel)</h2>
   <p>Ehitasin Comsoli <a href="https://doc.comsol.com/6.4/doc/com.comsol.help.models.rf.rcs_sphere/rcs_sphere.html">õpiku järgi</a> mudeli, mis arvutab ideaalselt juhtiva (PEC) kera monostaatilise RCS-i. Claude võrdles tulemusi analüütilise lahendiga (mis leiti Mie reaga).</p>
-  <p>Selgus, et Comsoli FEM-arvutus klapib analüütilise lahendiga päris hästi kõikjal v.a. suurte lainepikkuste korral ($k \cdot a$ &lt; ~2). Kuna FEM võre samm sõltus lainepikkusest (elemendi suurus oli igal pool $\lambda/8$), siis väikeste $k \cdot a$ korral oli kera lainepikkusega võrreldes nii väike, et üks võre element oli kuni viis korda suurem kui kera raadius. Seega ei olnud ta enam kera vaid pigem mingi hulktahukas. Rayleigh' piirkonnas sõltub RCS raadiusest väga tugevalt ($\sigma \propto a^6$), nii et juba väike kujuviga annab suure RCS-i vea, kuni 16%. Teine suurem viga (−8%) on kohal $k \cdot a$ ≈ 1,7: seal on RCS-i kõveral sügav miinimum ja väike absoluutne viga annab suure suhtelise vea. Aga kõikjal mujal jääb viga alla u. 4%.</p>
+  <p>Selgus, et Comsoli FEM-arvutus klapib analüütilise lahendiga päris hästi kõikjal v.a. suurte lainepikkuste korral ($k \cdot a$ &lt; ~2). <strong>Õpituvastus:</strong> Kuna FEM võre samm sõltus lainepikkusest ($\lambda/8$), siis väikeste $k \cdot a$ korral oli kera nii väike, et uppus ühe võreelemendi sisse ära. Rayleigh' piirkonnas sõltub RCS raadiusest väga tugevalt ($\sigma \propto a^6$), nii et juba väike kujuviga annab suure RCS-i vea, kuni 16%. Teine suurem viga (−8%) on kohal $k \cdot a$ ≈ 1,7: seal on RCS-i kõveral sügav miinimum ja väike absoluutne viga annab suure suhtelise vea. Aga kõikjal mujal jääb viga alla u. 4%.</p>
   <figure>
     <a class="zoom" href="pildid/tutorial_rcs_vordlus_ilma7.png"><img src="pildid/eelvaade/tutorial_rcs_vordlus_ilma7.png" alt="Comsoli õpikumudeli RCS võrreldes analüütilise lahendiga, all viga protsentides" loading="lazy"></a>
     <figcaption>Klõpsa pildil, et näha täissuuruses.</figcaption>
@@ -75,20 +75,21 @@
 
 <section>
   <h2>2. Uus mudel: kõik kolm hajumispiirkonda (2D telgsümmeetriline)</h2>
-  <p>Tahtsin mudelit, kus on näha kõik kolm piirkonda: Rayleigh', resonants (Mie) ja kiirteoptiline. Claude ehitas selle nullist, ilma õpikunäidet kasutamata. Kera raadius on 1 m ja lainepikkus muutub nii, et $k \cdot a$ = 0,1…20, kokku 150 logaritmiliselt jaotatud punkti. Mudel on 2D telgsümmeetriline, kuupelementidega, ning PML ja võrk skaleeruvad lainepikkusega.</p>
+  <p>Tahtsin mudelit, kus on näha kõik kolm hajumispiirkonda: Rayleigh', resonants (Mie) ja kiirteoptiline. Claude ehitas selle nullist, ilma õpikunäidet kasutamata. Kera raadius on 1 m ja lainepikkus muutub nii, et $k \cdot a$ = 0,1…20, kokku 150 logaritmiliselt jaotatud punkti. Mudel on 2D telgsümmeetriline, kuupelementidega, ning PML ja võrk skaleeruvad lainepikkusega.</p>
   <p>Tulemust võrdlesime Mie rea ning Rayleigh' ($\sigma \approx 9(k \cdot a)^4\,\pi a^2$) ja kiirteoptilise ($\sigma = \pi a^2$) asümptoodiga.</p>
   <p>Viga Mie suhtes jäi keskmiselt alla 0,6% ja maksimaalselt oli 1,5%. Arvutus võttis umbes 9 minutit.</p>
   <figure>
     <a class="zoom" href="pildid/rcs_kolm_piirkonda.png"><img src="pildid/eelvaade/rcs_kolm_piirkonda.png" alt="2D telgsümmeetrilise mudeli RCS kolmes piirkonnas võrreldes Mie rea ja asümptootidega" loading="lazy"></a>
   </figure>
+  <p>Siia kõrvale vaatasin <a href="https://en.wikipedia.org/wiki/Mie_scattering#/media/File:Radar_cross_section_of_metal_sphere_from_Mie_theory.svg">wikipediast pilti</a>, kuidas asi teooria järgi peaks olema ja mõmisesin rahulolevalt.</p>
 </section>
 
 <hr>
 
 <section>
   <h2>3. Sama 3D-s (veerandmudel)</h2>
-  <p>Sama ülesanne kolmemõõtmeliselt. Arvutatakse ainult veerand kerast ja ülejäänu saadakse PEC- ja PMC-sümmeetriatasanditest, mis on arvestatud ka kaugvälja arvutuses.</p>
-  <p>Viga Mie suhtes jäi keskmiselt alla 0,8% ja maksimaalselt oli 2,5%. Arvutus võttis umbes 24 tuumaga AMD Ryzen Threadripperil 38 minutit ja mudelifail tuli 10,8 GB suurune.</p>
+  <p>2D lähenemine teeb ülesande väga lihtsaks. Parema ettekujutuse saamiseks arvutuste ajakulust tegin sama ülesande kolmemõõtmeliselt. Väike sohk jäi ikka sisse: arvutasin ainult veerand kerast ja ülejäänu sain PEC- ja PMC-sümmeetriatasanditest, mis on arvestatud ka kaugvälja arvutuses.</p>
+  <p>Viga Mie suhtes jäi keskmiselt alla 0,8% ja maksimaalselt oli 2,5%. Arvutus võttis 24 tuumaga AMD Ryzen Threadripperil aega umbes 38 minutit ja mudelifail tuli 10,8 GB suurune.</p>
   <figure>
     <a class="zoom" href="pildid/rcs_kolm_piirkonda_3d.png"><img src="pildid/eelvaade/rcs_kolm_piirkonda_3d.png" alt="3D veerandmudeli RCS kolmes piirkonnas võrreldes Mie rea ja asümptootidega" loading="lazy"></a>
   </figure>
@@ -103,7 +104,7 @@
   <ul>
     <li>Lähiväli: näha on, kuidas suure kera taha tekib varjutsoon ja ette seisulainete muster.</li>
     <li>Kaugväli: siit võib juba aimata ka bistaatilist pilti, ehk mitte ainult seda kui palju kera tagasi peegeldab, vaid kuhu energia üldse hajub. Väike kera hajutab dipooli kombel peaaegu igas suunas, suur kera saadab suurema osa energiast kitsas lehtris otse edasi.</li>
-    <li>Animatsioon: näitab laine liikumist ühe perioodi jooksul.</li>
+    <li>Animatsioon näitab laine liikumist ühe perioodi jooksul.</li>
   </ul>
   <figure>
     <a class="zoom" href="pildid/valjad_lahival.png"><img src="pildid/eelvaade/valjad_lahival.png" alt="Lähiväli E-tasandis: hajunud väli ja koguväli kolme k·a väärtuse korral" loading="lazy"></a>
