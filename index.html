@@ -1,1 +1,139 @@
-pasofui0wa9e8rfujsodkjvnw0re8ghu
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bistaatilise RCS modelleerimise ponnistuste päevik</title>
+<script>
+  window.MathJax = { tex: { inlineMath: [["$", "$"], ["\\(", "\\)"]] } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+  :root {
+    --ink: #191919; --ink2: #5c5c5c; --line: #e3e3e3; --bg: #fbfbfa;
+    --accent: #257de0; --heart: #e0245e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.65 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  main { max-width: 860px; margin: 0 auto; padding: 56px 24px 80px; }
+  header h1 { font-size: 2.1rem; line-height: 1.2; margin: 0 0 14px; letter-spacing: -0.01em; }
+  .author { margin: 0 0 6px; color: var(--ink2); }
+  .heart { color: var(--heart); }
+  .subtitle { font-size: 1.15rem; font-weight: 600; margin: 0; color: var(--ink2); }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
+  h2 { font-size: 1.35rem; line-height: 1.3; margin: 0 0 14px; }
+  p { margin: 0 0 14px; }
+  ul { margin: 0 0 14px; padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  a { color: var(--accent); }
+  figure { margin: 22px 0 6px; }
+  figure a.zoom {
+    display: block; border: 1px solid var(--line); border-radius: 8px; overflow: hidden;
+    background: #fff; cursor: zoom-in; transition: box-shadow .15s, border-color .15s;
+  }
+  figure a.zoom:hover, figure a.zoom:focus-visible { border-color: #c4c4c4; box-shadow: 0 4px 18px rgba(0,0,0,.08); }
+  figure img { display: block; width: 100%; height: auto; }
+  figcaption { font-size: 0.85rem; color: var(--ink2); margin-top: 6px; }
+  /* lightbox */
+  #lb {
+    position: fixed; inset: 0; display: none; align-items: center; justify-content: center;
+    background: rgba(20,20,20,.88); z-index: 10; cursor: zoom-out; padding: 24px;
+  }
+  #lb.open { display: flex; }
+  #lb img { max-width: 100%; max-height: 100%; background: #fff; border-radius: 4px; box-shadow: 0 8px 40px rgba(0,0,0,.5); }
+  #lb .close {
+    position: absolute; top: 12px; right: 18px; color: #fff; font-size: 30px; line-height: 1;
+    background: none; border: 0; cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>Bistaatilise RCS modelleerimise ponnistuste päevik</h1>
+  <p class="author">Autor: Tanel Saimre + Comsol + Claude = <span class="heart" aria-label="süda">&#10084;</span></p>
+  <p class="subtitle">4.–5. dets 2026: Ideaalselt juhtiva kera monostaatiline RCS</p>
+</header>
+
+<hr>
+
+<section>
+  <h2>1. Comsoli õpikumudel: ideaalselt juhtiva kera RCS (3D veerandmudel)</h2>
+  <p>Ehitasin Comsoli <a href="https://doc.comsol.com/6.4/doc/com.comsol.help.models.rf.rcs_sphere/rcs_sphere.html">õpiku järgi</a> mudeli, mis arvutab ideaalselt juhtiva (PEC) kera monostaatilise RCS-i. Claude võrdles tulemusi analüütilise lahendiga (mis leiti Mie reaga).</p>
+  <p>Selgus, et Comsoli FEM-arvutus klapib analüütilise lahendiga päris hästi kõikjal v.a. suurte lainepikkuste korral ($k \cdot a$ &lt; ~2). Kuna FEM võre samm sõltus lainepikkusest (elemendi suurus oli igal pool $\lambda/8$), siis väikeste $k \cdot a$ korral oli kera lainepikkusega võrreldes nii väike, et üks võre element oli kuni viis korda suurem kui kera raadius. Seega ei olnud ta enam kera vaid pigem mingi hulktahukas. Rayleigh' piirkonnas sõltub RCS raadiusest väga tugevalt ($\sigma \propto a^6$), nii et juba väike kujuviga annab suure RCS-i vea, kuni 16%. Teine suurem viga (−8%) on kohal $k \cdot a$ ≈ 1,7: seal on RCS-i kõveral sügav miinimum ja väike absoluutne viga annab suure suhtelise vea. Aga kõikjal mujal jääb viga alla u. 4%.</p>
+  <figure>
+    <a class="zoom" href="pildid/tutorial_rcs_vordlus_ilma7.png"><img src="pildid/eelvaade/tutorial_rcs_vordlus_ilma7.png" alt="Comsoli õpikumudeli RCS võrreldes analüütilise lahendiga, all viga protsentides" loading="lazy"></a>
+    <figcaption>Klõpsa pildil, et näha täissuuruses.</figcaption>
+  </figure>
+</section>
+
+<hr>
+
+<section>
+  <h2>2. Uus mudel: kõik kolm hajumispiirkonda (2D telgsümmeetriline)</h2>
+  <p>Tahtsin mudelit, kus on näha kõik kolm piirkonda: Rayleigh', resonants (Mie) ja kiirteoptiline. Claude ehitas selle nullist, ilma õpikunäidet kasutamata. Kera raadius on 1 m ja lainepikkus muutub nii, et $k \cdot a$ = 0,1…20, kokku 150 logaritmiliselt jaotatud punkti. Mudel on 2D telgsümmeetriline, kuupelementidega, ning PML ja võrk skaleeruvad lainepikkusega.</p>
+  <p>Tulemust võrdlesime Mie rea ning Rayleigh' ($\sigma \approx 9(k \cdot a)^4\,\pi a^2$) ja kiirteoptilise ($\sigma = \pi a^2$) asümptoodiga.</p>
+  <p>Viga Mie suhtes jäi keskmiselt alla 0,6% ja maksimaalselt oli 1,5%. Arvutus võttis umbes 9 minutit.</p>
+  <figure>
+    <a class="zoom" href="pildid/rcs_kolm_piirkonda.png"><img src="pildid/eelvaade/rcs_kolm_piirkonda.png" alt="2D telgsümmeetrilise mudeli RCS kolmes piirkonnas võrreldes Mie rea ja asümptootidega" loading="lazy"></a>
+  </figure>
+</section>
+
+<hr>
+
+<section>
+  <h2>3. Sama 3D-s (veerandmudel)</h2>
+  <p>Sama ülesanne kolmemõõtmeliselt. Arvutatakse ainult veerand kerast ja ülejäänu saadakse PEC- ja PMC-sümmeetriatasanditest, mis on arvestatud ka kaugvälja arvutuses.</p>
+  <p>Viga Mie suhtes jäi keskmiselt alla 0,8% ja maksimaalselt oli 2,5%. Arvutus võttis umbes 24 tuumaga AMD Ryzen Threadripperil 38 minutit ja mudelifail tuli 10,8 GB suurune.</p>
+  <figure>
+    <a class="zoom" href="pildid/rcs_kolm_piirkonda_3d.png"><img src="pildid/eelvaade/rcs_kolm_piirkonda_3d.png" alt="3D veerandmudeli RCS kolmes piirkonnas võrreldes Mie rea ja asümptootidega" loading="lazy"></a>
+  </figure>
+</section>
+
+<hr>
+
+<section>
+  <h2>4. Kuidas hajunud laine välja näeb?</h2>
+  <p>Nüüd ma tahtsin ilusaid pilte näha. Kuidas peegeldunud laine siis tegelikult välja näeb?</p>
+  <p>3D mudelist valisime igast piirkonnast ühe näite: $k \cdot a$ ≈ 0,3, 1,5 ja 15.</p>
+  <ul>
+    <li>Lähiväli: näha on, kuidas suure kera taha tekib varjutsoon ja ette seisulainete muster.</li>
+    <li>Kaugväli: siit võib juba aimata ka bistaatilist pilti, ehk mitte ainult seda kui palju kera tagasi peegeldab, vaid kuhu energia üldse hajub. Väike kera hajutab dipooli kombel peaaegu igas suunas, suur kera saadab suurema osa energiast kitsas lehtris otse edasi.</li>
+    <li>Animatsioon: näitab laine liikumist ühe perioodi jooksul.</li>
+  </ul>
+  <figure>
+    <a class="zoom" href="pildid/valjad_lahival.png"><img src="pildid/eelvaade/valjad_lahival.png" alt="Lähiväli E-tasandis: hajunud väli ja koguväli kolme k·a väärtuse korral" loading="lazy"></a>
+  </figure>
+  <figure>
+    <a class="zoom" href="pildid/valjad_kaugval.png"><img src="pildid/eelvaade/valjad_kaugval.png" alt="Bistaatilise RCS polaardiagrammid E- ja H-tasandis kolme k·a väärtuse korral" loading="lazy"></a>
+  </figure>
+  <figure>
+    <a class="zoom" href="pildid/hajunud_laine.gif"><img src="pildid/hajunud_laine.gif" alt="Animatsioon: hajunud laine ja koguväli ühe perioodi jooksul" loading="lazy"></a>
+  </figure>
+</section>
+
+</main>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Pilt täissuuruses">
+  <button class="close" aria-label="Sulge">&times;</button>
+  <img alt="">
+</div>
+
+<script>
+  const lb = document.getElementById("lb"), lbImg = lb.querySelector("img");
+  document.querySelectorAll("a.zoom").forEach(a => a.addEventListener("click", e => {
+    e.preventDefault();
+    lbImg.src = a.getAttribute("href");
+    lbImg.alt = a.querySelector("img").alt;
+    lb.classList.add("open");
+  }));
+  const close = () => { lb.classList.remove("open"); lbImg.removeAttribute("src"); };
+  lb.addEventListener("click", close);
+  document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+</script>
+</body>
+</html>
