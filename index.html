@@ -22,6 +22,14 @@
   header h1 { font-size: 2.1rem; line-height: 1.2; margin: 0 0 14px; letter-spacing: -0.01em; }
   .author { margin: 0 0 6px; color: var(--ink2); }
   .heart { color: var(--heart); }
+  .byline { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .byline .author { margin: 0; }
+  a.avatar {
+    flex: none; display: block; width: 96px; border: 1px solid var(--line); border-radius: 8px;
+    overflow: hidden; cursor: zoom-in; transition: box-shadow .15s, border-color .15s;
+  }
+  a.avatar:hover, a.avatar:focus-visible { border-color: #c4c4c4; box-shadow: 0 4px 18px rgba(0,0,0,.12); }
+  a.avatar img { display: block; width: 100%; height: auto; }
   header hr { margin: 28px 0 24px; }
   hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
   /* collapsible blocks: diary entry (one per date) and experiment */
@@ -73,14 +81,17 @@
 
 <header>
   <h1>Mihkel Niidi seiklused bistaatilise radarristlõike taga</h1>
-  <p class="author">Autor: Tanel Saimre + Claude = <span class="heart" aria-label="süda">&#10084;</span></p>
+  <div class="byline">
+    <p class="author">Autor: Tanel Saimre + Claude = <span class="heart" aria-label="süda">&#10084;</span></p>
+    <a class="zoom avatar" href="pildid/kana_labor.jpg"><img src="pildid/eelvaade/kana_labor.jpg" alt="Kana istub vanaaegse elektroonika- ja radaraparatuuriga täidetud juhtpuldi taga"></a>
+  </div>
   <hr>
 </header>
 
-<details class="entry" open>
+<details class="entry">
 <summary><h2>4.–5. dets 2026: Ideaalselt juhtiva kera monostaatiline RCS</h2></summary>
 
-<details class="exp" open>
+<details class="exp">
   <summary><h3>1. Comsoli õpikumudel: ideaalselt juhtiva kera RCS (3D veerandmudel)</h3></summary>
   <p>Ehitasin Comsoli <a href="https://doc.comsol.com/6.4/doc/com.comsol.help.models.rf.rcs_sphere/rcs_sphere.html">õpiku järgi</a> mudeli, mis arvutab ideaalselt juhtiva (PEC) kera monostaatilise RCS-i. Claude võrdles tulemusi analüütilise lahendiga (mis leiti Mie reaga).</p>
   <p>Selgus, et Comsoli FEM-arvutus klapib analüütilise lahendiga päris hästi kõikjal v.a. suurte lainepikkuste korral ($k \cdot a$ &lt; ~2). <strong>Õpituvastus:</strong> Kuna FEM võre samm sõltus lainepikkusest ($\lambda/8$), siis väikeste $k \cdot a$ korral oli kera nii väike, et uppus ühe võreelemendi sisse ära. Rayleigh' piirkonnas sõltub RCS raadiusest väga tugevalt ($\sigma \propto a^6$), nii et juba väike kujuviga annab suure RCS-i vea, kuni 16%. Teine suurem viga (−8%) on kohal $k \cdot a$ ≈ 1,7: seal on RCS-i kõveral sügav miinimum ja väike absoluutne viga annab suure suhtelise vea. Aga kõikjal mujal jääb viga alla u. 4%.</p>
@@ -92,7 +103,7 @@
 
 <hr>
 
-<details class="exp" open>
+<details class="exp">
   <summary><h3>2. Uus mudel: kõik kolm hajumispiirkonda (2D telgsümmeetriline)</h3></summary>
   <p>Tahtsin mudelit, kus on näha kõik kolm hajumispiirkonda: Rayleigh', resonants (Mie) ja kiirteoptiline. Claude ehitas selle nullist, ilma õpikunäidet kasutamata. Kera raadius on 1 m ja lainepikkus muutub nii, et $k \cdot a$ = 0,1…20, kokku 150 logaritmiliselt jaotatud punkti. Mudel on 2D telgsümmeetriline, kuupelementidega, ning PML ja võrk skaleeruvad lainepikkusega.</p>
   <p>Tulemust võrdlesime Mie rea ning Rayleigh' ($\sigma \approx 9(k \cdot a)^4\,\pi a^2$) ja kiirteoptilise ($\sigma = \pi a^2$) asümptoodiga.</p>
@@ -105,7 +116,7 @@
 
 <hr>
 
-<details class="exp" open>
+<details class="exp">
   <summary><h3>3. Sama 3D-s (veerandmudel)</h3></summary>
   <p>2D lähenemine teeb ülesande väga lihtsaks. Parema ettekujutuse saamiseks arvutuste ajakulust tegin sama ülesande kolmemõõtmeliselt. Väike sohk jäi ikka sisse: arvutasin ainult veerand kerast ja ülejäänu sain PEC- ja PMC-sümmeetriatasanditest, mis on arvestatud ka kaugvälja arvutuses.</p>
   <p>Viga Mie suhtes jäi keskmiselt alla 0,8% ja maksimaalselt oli 2,5%. Arvutus võttis 24 tuumaga AMD Ryzen Threadripperil aega umbes 38 minutit ja mudelifail tuli 10,8 GB suurune.</p>
@@ -116,7 +127,7 @@
 
 <hr>
 
-<details class="exp" open>
+<details class="exp">
   <summary><h3>4. Kuidas hajunud laine välja näeb?</h3></summary>
   <p>Nüüd ma tahtsin ilusaid pilte näha. Kuidas peegeldunud laine siis tegelikult välja näeb?</p>
   <p>3D mudelist valisime igast piirkonnast ühe näite: $k \cdot a$ ≈ 0,3, 1,5 ja 15.</p>
@@ -138,12 +149,12 @@
 
 </details>
 
-<details class="entry" open>
-<summary><h2>11. dets 2026: Ideaalselt juhtiva ringsilindri RCS</h2></summary>
+<details class="entry">
+<summary><h2>11. dets 2026: Ideaalselt juhtiva silindri RCS</h2></summary>
 
-<details class="exp" open>
-  <summary><h3>5. Kera asemel lõpmatu ringsilinder (2D)</h3></summary>
-  <p>Järgmiseks tahtsin proovida mõnda teist keha, millel on samuti olemas täpne analüütiline lahend. Valisin lõpmatult pika ideaalselt juhtiva ringsilindri (raadius 1 m), mille täpne lahend on Besseli funktsioonide rida. Kuna silinder on lõpmatu, piisab 2D mudelist, mis kujutab silindri ristlõiget. Nagu katses 2, muutub ka siin lainepikkus nii, et $k \cdot a$ = 0,1…20, ja kokku on 150 punkti.</p>
+<details class="exp">
+  <summary><h3>5. Kera asemel lõpmatu silinder (2D)</h3></summary>
+  <p>Järgmiseks tahtsin proovida mõnda teist keha, millel on samuti olemas täpne analüütiline lahend. Valisin lõpmatult pika ideaalselt juhtiva silindri (raadius 1 m), mille täpne lahend on Besseli funktsioonide rida. Kuna silinder on lõpmatu, piisab 2D mudelist, mis kujutab silindri ristlõiget. Nagu katses 2, muutub ka siin lainepikkus nii, et $k \cdot a$ = 0,1…20, ja kokku on 150 punkti.</p>
   <p>Erinevalt kerast sõltub silindri RCS polarisatsioonist, seega arvutas Claude mõlemad juhud:</p>
   <ul>
     <li>TM: elektriväli on silindri teljega paralleelne. Väikeste $k \cdot a$ korral hajutab silinder sel juhul üllatavalt tugevalt, sest juhtmes saab vool mööda telge vabalt joosta.</li>
@@ -152,13 +163,13 @@
   <p>Lõpmatu silindri RCS on lõpmatu, seetõttu kasutatakse 2D-s kajalaiust $\sigma_{2D}$ ehk RCS-i silindri pikkusühiku kohta. Kiirteoptilises piirkonnas läheneb see väärtusele $\pi a$, nii et mõlemad polarisatsioonid jõuavad samale joonele.</p>
   <p>Viga analüütilise lahendi suhtes jäi mõlemal polarisatsioonil alla 0,01%. Üks polarisatsioon võttis arvutada umbes 14 minutit.</p>
   <figure>
-    <a class="zoom" href="pildid/rcs_silinder.png"><img src="pildid/eelvaade/rcs_silinder.png" alt="Lõpmatu ringsilindri kajalaius TM- ja TE-polarisatsioonil võrreldes Besseli reaga, all viga protsentides" loading="lazy"></a>
+    <a class="zoom" href="pildid/rcs_silinder.png"><img src="pildid/eelvaade/rcs_silinder.png" alt="Lõpmatu silindri kajalaius TM- ja TE-polarisatsioonil võrreldes Besseli reaga, all viga protsentides" loading="lazy"></a>
   </figure>
 </details>
 
 <hr>
 
-<details class="exp" open>
+<details class="exp">
   <summary><h3>6. Kuidas silindrilt hajunud laine välja näeb?</h3></summary>
   <p>Samad pildid nagu katses 4, aga silindri kohta: $k \cdot a$ ≈ 0,3, 1,5 ja 15. Lähiväli ja animatsioon on TM-polarisatsiooniga ($\mathbf{E}$ telje suunas).</p>
   <ul>
