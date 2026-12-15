@@ -138,6 +138,47 @@
 
 </details>
 
+<details class="entry" open>
+<summary><h2>11. dets 2026: Ideaalselt juhtiva ringsilindri RCS</h2></summary>
+
+<details class="exp" open>
+  <summary><h3>5. Kera asemel lõpmatu ringsilinder (2D)</h3></summary>
+  <p>Järgmiseks tahtsin proovida mõnda teist keha, millel on samuti olemas täpne analüütiline lahend. Valisin lõpmatult pika ideaalselt juhtiva ringsilindri (raadius 1 m), mille täpne lahend on Besseli funktsioonide rida. Kuna silinder on lõpmatu, piisab 2D mudelist, mis kujutab silindri ristlõiget. Nagu katses 2, muutub ka siin lainepikkus nii, et $k \cdot a$ = 0,1…20, ja kokku on 150 punkti.</p>
+  <p>Erinevalt kerast sõltub silindri RCS polarisatsioonist, seega arvutas Claude mõlemad juhud:</p>
+  <ul>
+    <li>TM: elektriväli on silindri teljega paralleelne. Väikeste $k \cdot a$ korral hajutab silinder sel juhul üllatavalt tugevalt, sest juhtmes saab vool mööda telge vabalt joosta.</li>
+    <li>TE: magnetväli on teljega paralleelne. Väikeste $k \cdot a$ korral hajumine kaob kiiresti, $\sigma_{2D} \propto (k \cdot a)^3$.</li>
+  </ul>
+  <p>Lõpmatu silindri RCS on lõpmatu, seetõttu kasutatakse 2D-s kajalaiust $\sigma_{2D}$ ehk RCS-i silindri pikkusühiku kohta. Kiirteoptilises piirkonnas läheneb see väärtusele $\pi a$, nii et mõlemad polarisatsioonid jõuavad samale joonele.</p>
+  <p>Viga analüütilise lahendi suhtes jäi mõlemal polarisatsioonil alla 0,01%. Üks polarisatsioon võttis arvutada umbes 14 minutit.</p>
+  <figure>
+    <a class="zoom" href="pildid/rcs_silinder.png"><img src="pildid/eelvaade/rcs_silinder.png" alt="Lõpmatu ringsilindri kajalaius TM- ja TE-polarisatsioonil võrreldes Besseli reaga, all viga protsentides" loading="lazy"></a>
+  </figure>
+</details>
+
+<hr>
+
+<details class="exp" open>
+  <summary><h3>6. Kuidas silindrilt hajunud laine välja näeb?</h3></summary>
+  <p>Samad pildid nagu katses 4, aga silindri kohta: $k \cdot a$ ≈ 0,3, 1,5 ja 15. Lähiväli ja animatsioon on TM-polarisatsiooniga ($\mathbf{E}$ telje suunas).</p>
+  <ul>
+    <li>Lähiväli: väike silinder hajutab TM-laine peaaegu ühtlaselt igas suunas. Suure silindri ees on seisulainete muster ja taga varjutsoon, nagu kera puhul.</li>
+    <li>Kaugväli: TM ja TE erinevad väikese silindri korral tugevalt. TM hajub ühtlaselt igas suunas, TE aga dipooli kombel, kõige rohkem tagasi. Suure silindri korral on mõlemal polarisatsioonil kitsas edasisuunatud keila ja tagasipeegeldus on peaaegu sama. Katkendjoon on analüütiline lahend, ja see langeb Comsoli tulemusega kokku.</li>
+    <li>Animatsioon näitab laine liikumist ühe perioodi jooksul.</li>
+  </ul>
+  <figure>
+    <a class="zoom" href="pildid/sil_valjad_lahival.png"><img src="pildid/eelvaade/sil_valjad_lahival.png" alt="Silindri lähiväli ristlõikes: hajunud väli ja koguväli kolme k·a väärtuse korral" loading="lazy"></a>
+  </figure>
+  <figure>
+    <a class="zoom" href="pildid/sil_valjad_kaugval.png"><img src="pildid/eelvaade/sil_valjad_kaugval.png" alt="Silindri bistaatilise kajalaiuse polaardiagrammid TM- ja TE-polarisatsioonil kolme k·a väärtuse korral" loading="lazy"></a>
+  </figure>
+  <figure>
+    <a class="zoom" href="pildid/sil_hajunud_laine.gif"><img src="pildid/sil_hajunud_laine.gif" alt="Animatsioon: silindrilt hajunud laine ja koguväli ühe perioodi jooksul" loading="lazy"></a>
+  </figure>
+</details>
+
+</details>
+
 </main>
 
 <div id="lb" role="dialog" aria-modal="true" aria-label="Pilt täissuuruses">
