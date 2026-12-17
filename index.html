@@ -157,8 +157,8 @@
   <p>Järgmiseks tahtsin proovida lõpmatult pikka ideaalselt juhtivat silindrit (raadius 1 m), millel on samuti analüütiline lahend olemas: Besseli funktsioonide rida. Kuna silinder on lõpmatu, piisab 2D mudelist, mis kujutab silindri ristlõiget. Nagu katses 2, muutub ka siin lainepikkus nii, et $k \cdot a$ = 0,1…20, ja kokku on 150 punkti.</p>
   <p>Erinevalt kerast sõltub silindri RCS polarisatsioonist, seega arvutas Claude mõlemad juhud:</p>
   <ul>
-    <li>TM: elektriväli on silindri teljega paralleelne. Väikeste $k \cdot a$ korral hajutab silinder sel juhul üllatavalt tugevalt, sest juhtmes saab vool mööda telge vabalt joosta.</li>
-    <li>TE: magnetväli on teljega paralleelne. Väikeste $k \cdot a$ korral hajumine kaob kiiresti, $\sigma_{2D} \propto (k \cdot a)^3$.</li>
+    <li>TM (<i>transverse magnetic</i>, ristmagnetiline): magnetväli on risti silindri teljega, elektriväli on teljega paralleelne. Väikeste $k \cdot a$ korral hajutab silinder sel juhul üllatavalt tugevalt, sest juhtmes saab vool mööda telge vabalt joosta.</li>
+    <li>TE (<i>transverse electric</i>, ristelektriline): elektriväli on risti teljega, magnetväli on teljega paralleelne. Väikeste $k \cdot a$ korral hajumine kaob kiiresti, $\sigma_{2D} \propto (k \cdot a)^3$.</li>
   </ul>
   <p>Lõpmatu silindri RCS on lõpmatu, seetõttu kasutatakse 2D-s kajalaiust $\sigma_{2D}$ ehk RCS-i silindri pikkusühiku kohta. Kiirteoptilises piirkonnas läheneb see väärtusele $\pi a$, nii et mõlemad polarisatsioonid jõuavad samale joonele.</p>
   <p>Viga analüütilise lahendi suhtes jäi mõlemal polarisatsioonil alla 0,01%. Üks polarisatsioon võttis arvutada umbes 14 minutit.</p>
